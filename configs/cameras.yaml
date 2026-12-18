@@ -440,7 +440,7 @@ cameras:
     name: DETRAC MVI_40854
     rtsp_url: rtsp://127.0.0.1:8554/cam_73
     source_video: datasets/videos/generated/MVI_40854.mp4
-    enabled: false
+    enabled: true
 
   - id: cam_74
     name: DETRAC MVI_40855
