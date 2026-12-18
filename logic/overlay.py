@@ -1,5 +1,6 @@
 import cv2
 import numpy as np
+from logic.vehicles import MOVING_KMH
 
 FONT = cv2.FONT_HERSHEY_SIMPLEX
 GREEN, RED, WHITE, BLACK = (0, 200, 0), (0, 0, 255), (255, 255, 255), (0, 0, 0)
@@ -40,7 +41,7 @@ def draw_vehicle(image, v, box):
     text = f"ID:{v.id} {v.label}"
     if v.conf is not None:
         text += f" {v.conf:.2f}"
-    if v.speed is not None:
+    if v.speed is not None and v.speed >= MOVING_KMH:     
         text += f" | {v.speed:.0f} km/h"
     draw_tag(image, text, x1, y1 - 2, GREEN)
     cv2.circle(image, tuple(map(int, v.center)), 4, RED, -1)

@@ -1,13 +1,19 @@
-# Scene settings of camera cam_01 (UA-DETRAC MVI_20011).
-# All coordinates are pixels of the camera image (960 x 540).
-
 camera: cam_01
 sequence: MVI_20011
 homography: configs/homography/MVI_20011.json
 
-# Vehicles crossing this line are counted, per direction
-counting_line: [[425, 260], [960, 260]]
+lines:
+  - name: L1                         # far side, both roads
+    points: [[440, 90], [780, 90]]
+  - name: L2                         # near side, main road (toward camera)
+    points: [[400, 420], [960, 420]]
+  - name: L3                         # right edge, opposite road (away from camera)
+    points: [[880, 320], [880, 100]]
 
+routes:
+  - [L1, L2]                         # toward the camera
+  - [L3, L1]                         # away from the camera
+  
 zones:
   - name: sidewalk
     type: forbidden                  # a vehicle staying here = alert

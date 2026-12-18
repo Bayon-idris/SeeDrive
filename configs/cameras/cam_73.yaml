@@ -1,0 +1,19 @@
+camera: cam_73
+sequence: MVI_40854
+
+lines:
+  - name: L1                         # north entry (far side, left)
+    points: [[290, 130], [470, 130]]
+  - name: L2                         # west exit (left side)
+    points: [[110, 530], [110, 230]]
+  - name: L3                         # south-east entry (bottom right)
+    points: [[700, 490], [950, 490]]
+  - name: L4                         # north exit (far side, right)
+    points: [[520, 130], [720, 130]]
+  - name: L5                         # east entry (right side)
+    points: [[900, 400], [900, 230]]
+
+routes:
+  - [L1, L2]
+  - [L3, L4]
+  - [L5, L4]

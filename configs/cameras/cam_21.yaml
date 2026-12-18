@@ -1,0 +1,19 @@
+camera: cam_21
+sequence: MVI_39401
+
+lines:
+  - name: L1                         # north entry (far side)
+    points: [[100, 265], [520, 205]]
+  - name: L2                         # south exit (straight on)
+    points: [[380, 470], [940, 470]]
+  - name: L3                         # south-west exit (left turn)
+    points: [[20, 470], [170, 470]]
+  - name: L4                         # east entry (cross road)
+    points: [[880, 400], [880, 220]]
+  - name: L5                         # north-east exit (cross road)
+    points: [[720, 260], [720, 150]]
+
+routes:
+  - [L1, L2]
+  - [L1, L3]
+  - [L4, L5]
